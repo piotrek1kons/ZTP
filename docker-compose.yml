@@ -1,0 +1,39 @@
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: postgres3_ztp
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: mailhog3_ztp
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  ntfy:
+    image: binwiederhier/ntfy
+    container_name: ntfy3_ztp
+    command: serve
+    ports:
+      - "8088:80"
+
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus3_ztp
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+volumes:
+  pgdata:

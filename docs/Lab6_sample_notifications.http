@@ -1,0 +1,46 @@
+### 1) Create pending EMAIL notification
+POST http://localhost:8000/api/v1/notifications
+Content-Type: application/json
+
+{
+  "content": "Lab6 demo - pending email",
+  "channel": "EMAIL",
+  "recipient": "demo1@example.com",
+  "scheduled_at": "2030-01-01T10:00:00",
+  "timezone": "UTC"
+}
+
+### 2) Create pending PUSH notification
+POST http://localhost:8000/api/v1/notifications
+Content-Type: application/json
+
+{
+  "content": "Lab6 demo - pending push",
+  "channel": "PUSH",
+  "recipient": "demo-topic",
+  "scheduled_at": "2030-01-01T10:05:00",
+  "timezone": "UTC"
+}
+
+### 3) Create notification to cancel (replace {id})
+POST http://localhost:8000/api/v1/notifications
+Content-Type: application/json
+
+{
+  "content": "Lab6 demo - cancel me",
+  "channel": "EMAIL",
+  "recipient": "demo2@example.com",
+  "scheduled_at": "2030-01-01T10:10:00",
+  "timezone": "UTC"
+}
+
+### 4) Cancel created notification by ID
+PATCH http://localhost:8000/api/v1/notifications/{id}/status
+Content-Type: application/json
+
+{
+  "status": "CANCELLED"
+}
+
+### 5) Trigger immediate send for any pending by ID
+POST http://localhost:8000/api/v1/notifications/{id}/send-now
